@@ -190,8 +190,8 @@ body{width:273mm;max-width:none;margin:12mm auto;box-shadow:0 2px 24px rgba(0,0,
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Endeks fonları ve hacim</h2>
-  <div class="cols" style="align-items:start">
-    <div><table class="stack">
+  <div class="cols" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+    <div class="scroll"><table class="stack">
       <thead><tr><th>Fon</th><th>Kapanış</th><th>Günlük</th><th>Hacim</th><th>20 gün ort. göre</th></tr></thead>
       <tbody id="etf"></tbody>
     </table></div>
@@ -341,7 +341,7 @@ const rows=[[G,"Risk iştahı ve faiz (Çarşamba kapanışı)"],
 [G,"Kripto ve kur (Perşembe sabahı)"],
 ["Bitcoin (7/24 işlem)","45.021 $",1.78,-3.96],["Dolar/TL","51,29",0.11,0.56]];
 const cell=v=>v===null?'<td class="na">—</td>':typeof v==="string"?`<td>${v}</td>`:v===0?'<td class="na">yatay</td>':`<td class="${v<0?"n":"p"}">${tr(v)}</td>`;
-document.getElementById("etf").innerHTML=etf.map(([t,n,c,d,v,a,p])=>`<tr><td><b>${t}</b><br><span class="note">${n}</span></td><td>${c}</td>${cell(d)}<td>${v}</td><td class="${p<=0?"na":"p"}">${p===0?"ortalamada":(p>0?"+":"−")+"%"+Math.abs(p).toLocaleString("tr-TR")} <span class="note">(ort. ${a})</span></td></tr>`).join("");
+document.getElementById("etf").innerHTML=etf.map(([t,n,c,d,v,a,p])=>`<tr><td><b>${t}</b><br><span class="note">${n}</span></td><td>${c}</td>${cell(d)}<td>${v}</td><td class="${p<=0?"na":"p"}">${p===0?"ortalamada":(p>0?"+":"−")+"%"+Math.abs(p).toLocaleString("tr-TR")}<br><span class="note">ort. ${a}</span></td></tr>`).join("");
 document.getElementById("tbl").innerHTML=rows.map(r=>r[0]===G?`<tr class="grp"><td colspan="4">${r[1]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td>${cell(r[2])}${cell(r[3])}</tr>`).join("");
 const mag=[["Nvidia · 123,28 $",3.41],["Meta · 677,91 $",3.07],["Alphabet · 266,00 $",1.31],["Microsoft · 422,29 $",0],["Amazon · 250,29 $",-0.23],["Apple · 326,57 $",-0.34],["Tesla · 363,56 $",-0.72]];
 document.getElementById("mag").innerHTML=mag.map(([n,v])=>`<tr><td>${n}</td>${v===null?'<td class="na">veri yok</td>':cell(v)}</tr>`).join("");
