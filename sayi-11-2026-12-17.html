@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlük Nasdaq Bülteni · Sayı 11</title>
+<meta name="claude:search" content="Türkçe günlük ABD borsa bülteni. 16 Aralık 2026 seansını anlatır: endeks fonları ve 11 sektörün günlük değişim çubukları, günün haberleri, hacim, hisse tabloları, haftanın ekonomik takvimi, Fed beklentileri, günün kavramı ve terimler sözlüğü. Açık mavi zeminli gazete sayfası görünümünde piyasa özeti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a morning newspaper's markets page — calm, exact, explains why.
+   IDEA: the folded market page you read with coffee: finding as headline, the tape, then the story.
+   PICTURE: a diverging bar board — indices and sectors — showing a broad down day.
+   COLOUR and TYPE: ice ground, deep ink, one hot pink for losses; Space Grotesk heads, Inter body.
+   LAYOUT: headline + summary, full-width board, table, story columns, calendar, lesson, glossary. */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3b5866,#9fbfcc);
+--card:light-dark(#f4fbfd,#0b2f3e);--line:light-dark(#b7d6e1,#1c4a5c);
+--neg:light-dark(#e0146a,#ff4f93);--pos:light-dark(#0b7a63,#3fd1ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px;line-height:1.2}
+p{margin:0 0 12px}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;font-size:14px;color:var(--soft)}
+.mast b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:17px}
+.lede{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sum{font-size:17px}.sum li{margin-bottom:8px}.sum ul{padding-left:20px;margin:0}
+.note{font-size:13px;color:var(--soft)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.track{position:relative;height:24px}
+.track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--soft)}
+.fill{position:absolute;top:3px;height:18px;border-radius:2px}
+.fill.n{right:50%;background:var(--neg)}.fill.p{left:50%;background:var(--pos)}
+.val{position:absolute;top:2px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val.z{left:calc(50% + 6px);color:var(--soft)}
+.bt{font-family:"Space Grotesk",sans-serif;font-size:15px;margin-bottom:8px;color:var(--soft)}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ctx b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}
+.ctx span{font-size:13px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+tr.grp td{font-weight:600;color:var(--soft);font-size:13px;padding-top:16px;text-align:left}
+.n{color:var(--neg)}.p{color:var(--pos)}.na{color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.story{border-top:2px solid var(--ink);padding-top:12px}
+.day{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day h3{font-size:17px}
+.ev{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;margin:3px 0}
+.ev time{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{color:var(--neg);font-weight:600}
+abbr{text-decoration:underline dotted;cursor:help}
+.lesson{background:var(--ink);color:var(--bg)}
+.lesson .note{color:inherit;opacity:.75}
+.lesson .lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.w{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.w span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.wt{height:14px;background:currentColor;opacity:.85;border-radius:2px}
+.q{border-left:4px solid var(--neg);padding-left:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px;margin:0}
+dl.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dl.gl dt{font-weight:600}dl.gl dd{margin:2px 0 0;font-size:15px}
+ol.src{font-size:14px;padding-left:20px}ol.src a{color:inherit;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.flow{margin-top:18px;padding:18px 20px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.flow h3{font-size:22px;margin-bottom:10px}.flow p{margin:10px 0 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:5px 10px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;background:var(--bg)}
+.chip.n{color:var(--neg)}.chip.p{color:var(--pos)}.arr{font-size:20px;font-weight:700}
+@media(max-width:760px){.lede,.bgrid,.lesson .lg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft);font-size:13px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}.bar{grid-template-columns:7.6em minmax(0,1fr);font-size:13px}.day{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:8px 5px}}
+@media print{@page{size:A3;margin:12mm}.lede{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}.bgrid,.lesson .lg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.day{grid-template-columns:8.5em minmax(0,1fr)!important}.bar{grid-template-columns:9.5em minmax(0,1fr)!important}.stack thead{display:table-header-group!important}.stack tr{display:table-row!important}.stack td{display:table-cell!important;padding:9px 10px!important;text-align:right!important;white-space:nowrap!important}.stack td:first-child{text-align:left!important}.stack td::before{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{padding:18px 24px}.story,.day,.box,.flow,.ctx>div,dl.gl div,tr,.q{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<style>
+/* PDF görünümü: A3 sayfa genişliği (297mm − 2×12mm), açık tema, masaüstü düzeni */
+html{background:#8a9aa1}
+body{width:273mm;max-width:none;margin:12mm auto;box-shadow:0 2px 24px rgba(0,0,0,.25)}
+.lede{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}.bgrid,.lesson .lg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.day{grid-template-columns:8.5em minmax(0,1fr)!important}.bar{grid-template-columns:9.5em minmax(0,1fr)!important}.stack thead{display:table-header-group!important}.stack tr{display:table-row!important}.stack td{display:table-cell!important;padding:9px 10px!important;text-align:right!important;white-space:nowrap!important}.stack td:first-child{text-align:left!important}.stack td::before{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{padding:18px 24px}.story,.day,.box,.flow,.ctx>div,dl.gl div,tr,.q{break-inside:avoid}h2,h3{break-after:avoid}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="mast"><b>Günlük Nasdaq Bülteni</b><span>Sayı 11 · 17 Aralık 2026 Perşembe · Çarşamba 16 Aralık seansı</span></div>
+  <div class="lede">
+    <div>
+      <h1>Toparlanma bu kez tuttu: çipler QQQ'yu %2,0 yükseltti, ama eşit ağırlıklı S&amp;P 500 ve küçük şirketler geride kaldı</h1>
+      <p class="note" style="margin-top:14px">Yarı iletken endeksi %6 yükseldi; Micron, AMD ve Jabil günün yıldızlarıydı. S&amp;P 500 üç haftanın en iyi gününü yaşadı ve iki gündür olduğu gibi kazancını kapanışta vermedi. Buna karşılık dolar 21 ayın zirvesine, petrol %3 yukarı çıktı; perakende satışların "kontrol grubu" beklentiyi aştı. Bugün Avrupa ve İngiltere merkez bankaları, akşam Micron bilançosu var.</p>
+    </div>
+    <div class="sum">
+      <ul>
+        <li><b>Ne oldu?</b> QQQ %1,98, SPY %1,10, küçük şirket fonu IWM %0,77, eşit ağırlıklı RSP %0,73 yükseldi. S&amp;P 500 %1,17 artışla 6.974,08'den kapandı; 27 Kasım'dan beri en iyi günü. Dow beş günlük düşüş serisini bitirdi. Korku endeksi VIX %6,4 düşerek 23,77'ye indi.</li>
+        <li><b>Neden?</b> Apple'ın yaklaşık 8,5 milyar $'lık bellek çipi taahhüdü Micron'u %7,9 yükseltti; çip hisselerine toplu alım geldi. AMD %9,3, Nvidia %3,4 kazandı. Jabil yapay zekâ kaynaklı güçlü öngörüyle %21 sıçradı.</li>
+        <li><b>Gece:</b> Nasdaq-100 vadelileri %1,0, S&amp;P 500 vadelileri %0,5 artıda. Asya'da çip hisseleri koştu: Tayvan %3,4, Nikkei %2,6, Kospi yaklaşık %2 yukarıda. Konut üreticisi Lennar'ın yeni siparişleri %20 düştü.</li>
+        <li><b>Bu hafta:</b> İngiltere (15:00) ve Avrupa (16:15) merkez bankası kararları, işsizlik başvuruları, Micron ve Nike bilançoları (bugün); Japonya Merkez Bankası ve aylık opsiyon vade sonu (Cuma).</li>
+      </ul>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="board">
+    <div class="bgrid">
+      <div><div class="bt">Endeks fonları (ETF) · Çarşamba günlük değişim</div><div id="idx"></div></div>
+      <div><div class="bt">S&amp;P 500 sektörleri · Çarşamba günlük değişim</div><div id="sec"></div></div>
+    </div>
+    <p class="note" style="margin:14px 0 0">Okuma: Salı'nın sıralaması bir kez daha tersine döndü. Satışın en sert vurduğu yer endeksin geri kalanıyken, Çarşamba'nın alımı neredeyse tamamen teknolojiye gitti. Teknoloji fonu XLK %2,99 ile tek başına öne çıktı; ikinci sıradaki iletişim %0,73'te kaldı. Üç sektör ekside kapandı: döngüsel tüketim, temel tüketim ve hammadde. QQQ ile RSP arasındaki 1,25 puanlık fark, bu yükselişin dar tabanlı olduğunu gösteriyor.</p>
+    <div class="flow">
+      <h3>Para nereye gitti?</h3>
+      <div class="chips"><span class="chip n">Döngüsel tüketim −%0,29</span><span class="chip n">Temel tüketim −%0,20</span><span class="chip n">Hammadde −%0,13</span><span class="arr">→</span><span class="chip p">Teknoloji +%2,99</span><span class="chip p">Yarı iletkenler (SOX) +%6,0</span><span class="chip p">İletişim +%0,73</span></div>
+      <p>Para, iki gündür en çok satılan büyüme ve yapay zekâ hisselerine geri döndü. Aynı anda <abbr title="Ekonomi yavaşlarken de talebi fazla düşmeyen sektörler: temel tüketim, sağlık, kamu hizmetleri">savunmacı</abbr> sayılan temel tüketim sekizinci gün üst üste düştü. Bu, en azından bir günlüğüne yatırımcının "güvenli liman" yerine riski seçtiğini gösteriyor. Bankalar ise 12 günlük düşüş serisini kırdı (bölgesel banka fonu KRE +%0,5); finans fonu XLF %0,68 yükseldi.</p>
+      <p>Bir aylık fon akışı: SPY'den 11,2 milyar $, QQQ'dan 0,9 milyar $, IWM'den 0,3 milyar $ çıktı. RSP'ye 2,5 milyar $, teknoloji fonu XLK'ya 2,0 milyar $, temel tüketim fonu XLP'ye 0,9 milyar $ girdi. Çıkışın en büyüğü sağlıkta (−2,1 milyar $), ardından enerji (−1,4 milyar $), finans (−0,8 milyar $) ve sanayi (−0,7 milyar $). XLK son bir ayda %5,0 düştüğü halde para almaya devam ediyor; Çarşamba'nın yükselişi bu alıcıları ilk kez ödüllendirdi.</p>
+    </div>
+    <div class="ctx">
+      <div><b>+%2,1</b><span>SPY yılbaşından beri</span></div>
+      <div><b>+%4,0</b><span>QQQ yılbaşından beri</span></div>
+      <div><b>+%5,0</b><span>IWM yılbaşından beri</span></div>
+      <div><b>+%9,1</b><span>RSP yılbaşından beri: dört fonun lideri hâlâ eşit ağırlıklı S&amp;P 500</span></div>
+      <div><b class="n">−%10,7</b><span>SPY'nin 52 haftalık zirvesinden (779,09 $) uzaklığı</span></div>
+      <div><b class="n">−%15,9</b><span>QQQ'nun 52 haftalık zirvesinden (759,66 $) uzaklığı</span></div>
+    </div>
+    <h3 style="margin-top:22px">Trend ve genişlik</h3>
+    <div class="ctx" style="margin-top:6px;padding-top:0;border-top:0">
+      <div><b class="n">−%6,4</b><span>SPY, 50 günlük ortalamasının (744,09 $) altında</span></div>
+      <div><b class="n">−%5,4</b><span>SPY, 200 günlük ortalamasının (735,48 $) altında</span></div>
+      <div><b>%43,7</b><span>S&amp;P 500 hisselerinden 200 günlük ortalamasının üstünde olanlar (Salı değeri; Çarşamba verisi yok)</span></div>
+      <div><b>%28,0</b><span>S&amp;P 500 hisselerinden 50 günlük ortalamasının üstünde olanlar (günde +1,8 puan)</span></div>
+    </div>
+    <p style="margin:10px 0 0">Yükseliş genişliği tam olarak düzeltmedi. S&amp;P 500'de 301 hisse yükseldi, 201'i düştü; Nasdaq'ta ise düşen hisse sayısı (1.609) yükselenleri (1.604) az farkla geçti. 50 günlük ortalamasının üstündeki hisselerin oranı %26,2'den %28,0'a çıktı: hâlâ dört hisseden yaklaşık biri. RSP 200 günlük ortalamasının (210,27 $) %0,6 altında kaldı; dört büyük endeks fonunun hiçbiri uzun vadeli trendinin üstüne dönmedi.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Çarşamba'yı ne hareket ettirdi?</h2>
+  <div class="cols">
+    <article class="story"><h3>1. Bu kez kazanç kapanışa kadar dayandı</h3>
+      <p>S&amp;P 500 güne %0,4 artıyla başladı, saat 11:10 civarında (New York) 6.886'ya kadar indi, öğleden sonra 6.994'e çıktı ve 6.974,08'den kapandı (+%1,17). Nasdaq Bileşik %1,48 artışla 23.448,50'ye, Dow %0,43 artışla 47.916,42'ye, Russell 2000 %0,82 artışla 2.606,77'ye yükseldi. S&amp;P 500 hisselerinden 70'i %3'ten fazla yükseldi, yalnızca 8'i %3'ten fazla düştü.</p>
+      <p>Yılbaşından beri S&amp;P 500 %1,9, Nasdaq Bileşik %0,9 artıda; Nasdaq yeniden yeşile döndü. Dow ise %0,3 ekside. S&amp;P 500, 6 Ekim rekorunun %10,8 altında.</p>
+      <p><b>Neden önemli:</b> Pazartesi ve Salı sabah gelen alım gün içinde erimiş, endeks günün dibine yakın kapanmıştı. Çarşamba ise en yüksek seviyeden yalnızca küçük bir geri çekilme oldu. Yine de bir stratejistin dediği gibi, bir gün eğilimi değiştirmez; birkaç günlük teyit gerekir.</p></article>
+    <article class="story"><h3>2. Çip rallisi: Micron, AMD ve bellek hisseleri</h3>
+      <p>Philadelphia yarı iletken endeksi (SOX) %6,0 yükseldi; 23 Kasım'dan beri en iyi günü. Micron, Apple ile ortaklığını genişlettiğini açıkladı: Apple yaklaşık 8,5 milyar $'lık doğrudan finansal taahhütte bulunuyor, Micron da Virginia'daki Manassas tesisine 1 milyar $'ın üzerinde yatırım yapacak. Hisse bilançodan bir gün önce %7,9 yükseldi. Bellek ve depolama şirketleri SanDisk, Seagate ve Western Digital %11–12, Ciena %13,7 kazandı.</p>
+      <p>AMD %9,3, Broadcom %3,1, Nvidia %3,4 yükseldi. Bloomberg'in <b>haberine göre</b> Anthropic, Nvidia çipi almak için bankalarla yaklaşık 17 milyar $'lık finansman görüşüyor. Çin Dışişleri Bakanlığı da Trump'ın Xi'ye ABD'nin Çin'e daha fazla çip ihraç etmeye istekli olduğunu söylediğini açıkladı.</p>
+      <p><b>Neden önemli:</b> Önceki günlerin korkusu "yapay zekâ harcaması finanse edilemeyecek" idi. Çarşamba gelen iki haber, Apple'ın Micron'a ve Anthropic'in Nvidia'ya parası, bu harcamanın sürdüğünü gösterdi. Nvidia ise hâlâ 52 haftalık zirvesinin %48 altında.</p></article>
+    <article class="story"><h3>3. Jabil %21: yapay zekâ siparişleri sözleşmeli üreticiye ulaştı</h3>
+      <p>Elektronik sözleşmeli üretici Jabil, mali yılın ilk çeyreğinde gelir, faaliyet marjı ve hisse başına kârda beklentiyi aştı ve 2027 mali yılı <abbr title="Şirketin gelecek dönem için verdiği gelir ve kâr tahmini">öngörüsünü</abbr> yükseltti: gelir 44,5 milyar $'dan 50,4 milyar $'a, çekirdek faaliyet marjı %6,1'den %6,5'e. Yapay zekâ ile ilgili gelirin %92 artışla 27,6 milyar $'a çıkması bekleniyor. Hisse %21 yükselerek 287 $'a ulaştı; Mart 2009'dan beri en iyi günü.</p>
+      <p><b>Neden önemli:</b> Jabil veri merkezlerine sunucu ve ekipman monte ediyor. Bu tür bir şirketin öngörü artırması, yapay zekâ harcamasının yalnızca çip üreticilerine değil tedarik zincirinin geri kalanına da yayıldığını gösteriyor.</p></article>
+    <article class="story"><h3>4. Perakende satışlar düz, öz harcama güçlü; fabrikalar zayıf</h3>
+      <p>Kasım perakende satışları aylık %0,0 ile beklentiye denk geldi; Ekim %0,2'den %0,3'e yukarı düzeltildi. Benzin istasyonlarındaki satışlar %5,3 düştü. Benzin, otomobil, yapı malzemesi ve lokantaları dışarıda bırakan <abbr title="Büyüme hesabındaki tüketime en yakın perakende kalemi">kontrol grubu</abbr> ise %0,7 arttı; beklenti %0,4'tü.</p>
+      <p>Üretim tarafı zayıftı. Sanayi üretimi aylık %0,1 geriledi (beklenti +%0,1), imalat %0,2 düştü. S&amp;P Global'in Aralık öncü <abbr title="Satın alma yöneticileri endeksi; 50'nin üstü büyüme demek">PMI</abbr> verileri imalatta 52,2 (beklenti 54,0), hizmette 51,7 (beklenti 54,5) geldi; bileşik endeks 53,7'den 51,3'e, dokuz ayın en düşüğüne indi. Atlanta Fed'in GDPNow tahmini dördüncü çeyrek büyümesi için %1,7.</p>
+      <p><b>Neden önemli:</b> Tüketici harcamaya devam ediyor, ama şirket faaliyeti yavaşlıyor. Fed için iki yönlü bir tablo: güçlü harcama artırım gerekçesini canlı tutuyor, zayıf PMI ise büyüme kaygısını.</p></article>
+    <article class="story"><h3>5. Dolar 21 ayın zirvesinde, petrol %3 yukarı</h3>
+      <p>Dolar endeksi %0,7 artışla 106,56'dan kapandı; Mart 2025'ten beri en yüksek kapanış. Dolar/yen 162'nin üstüne çıktı. Reuters, hareketi ABD ile diğer ülkeler arasındaki faiz farkının açılacağı beklentisine bağladı. 10 yıllık faiz 5,6 baz puan artışla %4,895'e, 2 yıllık %4,717'ye yükseldi.</p>
+      <p>WTI petrol %3,0 artışla 78,34 $'dan, Brent %3,6 artışla 86,18 $'dan kapandı. Enerji Bakanlığı ham petrol stoklarında 2,1 milyon varillik beklenmedik bir düşüş açıkladı. Newsquawk'ın aktardığına göre bir İranlı yetkili, kuvvetlere ABD deniz ablukasını kırma emri verildiğini söyledi (<b>tek kaynak</b>). Yakıt maliyeti kaygısıyla American Airlines %3,8, United %3 düştü. Altın yaklaşık %2,7 geriledi.</p>
+      <p><b>Neden önemli:</b> Güçlü dolar ve yükselen faiz normalde teknoloji hisselerini zorlar; Çarşamba ikisi de yükseldiği halde çipler koştu. Bu, günün hareketinin makro veriden çok şirket haberlerine dayandığını gösteriyor.</p></article>
+    <article class="story"><h3>6. Fed'den Bowman: aceleye gerek yok</h3>
+      <p>Fed'in denetimden sorumlu başkan yardımcısı Michelle Bowman kademeli adımlardan yana olduğunu, yeni artırımlardan önce koşulların yakından izlenmesi gerektiğini söyledi. Finansal koşulların son dönemde belirgin sıkılaştığını, düşük işsizlik oranının işgücü piyasasını olduğundan güçlü gösterdiğini, enflasyonun ise hâlâ çok yüksek olduğunu belirtti. Time News'un <b>haberine göre</b> Bowman, yapay zekâ yatırım patlamasının risklerinin hisse değerlemelerinde büyük bir düzeltmeye yol açabileceği uyarısında da bulundu (tek kaynak).</p>
+      <p><b>Neden önemli:</b> Piyasa yorumları pek önemsemedi. Ocak artırım ihtimali Fed fonu vadelilerinde yüksek kalmaya devam ediyor (aşağıdaki Fed kutusu).</p></article>
+    <article class="story"><h3>7. Diğer hareketler</h3>
+      <p>Alphabet %1,3 yükseldi: şirket, Federal Ticaret Komisyonu (FTC) ile 1 milyar $ ceza ve ebeveynlerle okullara yapay zekâ araçlarını kapatma hakkı veren bir uzlaşmaya vardı. Anthropic %1,7 artışla 131 $'lık rekor kapanış yaptı; Goldman Sachs "al" notu ve 164 $ hedef fiyatla izlemeye aldı. Goldman Sachs hissesi %2,5, Bank of America %1,3 yükseldi.</p>
+      <p>Savunma bütçesi yasası (NDAA) geçmeyince GE Aerospace %2,7, Northrop Grumman %2,5 düştü. Las Vegas Sands %6,1 ile Nisan 2025'ten beri en düşük kapanışı yaptı. Pfizer zayıf 2027 öngörüsünün ikinci gününde %4,1, Hershey %3,5, bugün bilanço açıklayacak Accenture %3,0 geriledi. Kripto tarafında Strategy %5,5, Coinbase %4,1 düştü.</p>
+      <p><b>Şirket haberleri:</b> AppLovin, Criteo'yu hisse başına 27,50 $ nakitle (yaklaşık 1,5 milyar $) satın alacak. UnitedHealth'in 2027 gelir öngörüsü beklentinin altında kaldı. KeyBanc, Salesforce'un notunu düşürdü.</p></article>
+  </div>
+
+  <h2 style="margin-top:36px">Haftanın diğer önemli olayları <span class="note" style="font-family:Inter;font-weight:400">· 9–16 Aralık</span></h2>
+  <div class="cols">
+    <article class="story"><h3>15 Aralık: iki endeks yılı eksiye çevirdi</h3>
+      <p>S&amp;P 500 %1,30 düşüşle 13 Nisan'dan beri en düşük kapanışı yaptı; Dow 786 puan kaybetti. Çekirdek üretici enflasyonu aylık %0,4 ile beklentinin iki katı geldi. Oracle %9,9, Cloudflare %10,3 yükseldi; Nvidia Çin'e sevkiyatı durdurduğu haberiyle %3,6 düştü.</p></article>
+    <article class="story"><h3>Stratejistler tahmin düşürüyor</h3>
+      <p>JPMorgan S&amp;P 500 hedefini 7.700'e, Jefferies 9.000'den 8.200'e indirdi. Goldman Sachs, Yahoo Finance'ın aktardığına göre, ABD'de 12 ay içinde <abbr title="Ekonomik faaliyetin genele yayılan ve aylarca süren daralması">resesyon</abbr> ihtimalini %15'ten %20'ye çıkardı.</p></article>
+    <article class="story"><h3>Fon yöneticileri ne düşünüyor?</h3>
+      <p>Bank of America'nın Aralık anketinde yöneticilerin %25'i en kalabalık işlem olarak doları gösterdi. Sistemik kredi sorununun en olası kaynağı olarak %42 ile yapay zekâ borçları ilk sırada.</p></article>
+    <article class="story"><h3>Trump–Xi: anlaşma yok, çip sinyali var</h3>
+      <p>G20 kapsamındaki Miami yemeğinden resmî bir anlaşma çıkmadı; 10 Ocak'ta biten <abbr title="İki ülkenin gümrük vergilerini belli bir süre artırmama anlaşması">ticaret ateşkesinin</abbr> uzatılması açıklanmadı. Çin tarafı, Trump'ın daha fazla çip satmaya istekli olduğunu duyurdu. ABD, Vietnam ve Hindistan ile ticaret anlaşmaları imzaladı.</p></article>
+    <article class="story"><h3>9–10 Aralık: Fed artırımı ve finansman korkusu</h3>
+      <p>Fed politika faizini 25 baz puan artırarak %4,00–4,25'e çıkardı; üyelerin <abbr title="Bir sayı dizisini küçükten büyüğe sıralayınca ortada kalan değer">medyan</abbr> tahmini 2027'de iki artırım daha gösteriyor. Ertesi gün Nscale'in veri merkezi inşaatını finansman bulana kadar durdurması SPY'yi %2,93 düşürdü.</p></article>
+    <article class="story"><h3>Nasdaq-100'ün yeni listesi</h3>
+      <p>21 Aralık açılışından önce Anthropic, General Motors, Hilton, Kimberly-Clark ve Medline endekse girecek; Alnylam, CoreWeave, DexCom, Microchip ve Old Dominion çıkacak. Endeksi izleyen fonlar alım satımını o güne kadar tamamlamak zorunda.</p></article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Endeks fonları ve hacim</h2>
+  <div class="cols" style="align-items:start">
+    <div><table class="stack">
+      <thead><tr><th>Fon</th><th>Kapanış</th><th>Günlük</th><th>Hacim</th><th>20 gün ort. göre</th></tr></thead>
+      <tbody id="etf"></tbody>
+    </table></div>
+    <div>
+      <h3>Hacim ne söylüyor?</h3>
+      <p>Günün en çok yükselen fonu QQQ, ortalamasının %11 altında hacimle işlem gördü. Teknoloji fonu XLK'da da hacim ortalamanın %5 altındaydı. Yani bu alım, Salı'nın satışı kadar kalabalık değildi. Satış günlerinde hacmin yüksek, yükseliş günlerinde düşük olması, büyük yatırımcıların henüz geri dönmediğine işaret edebilir.</p>
+      <p>Hacmin en yüksek olduğu yerler finans (XLF, ortalamanın %26 üstü), sanayi (XLI, %21 üstü) ve iletişim (XLC, %12 üstü) oldu. Bu sektörler %0,6–0,7 yükseldi: iki gün sert satılan bankalara ve sanayiye dikkat çekici bir alım geldi. Enerji (XLE, −%13) ve gayrimenkulde (XLRE, −%11) hacim düşüktü.</p>
+      <p class="note">Ders: Yükselişin ne kadar güvenilir olduğunu anlamak için hacme bakılır. Düşük hacimli bir sıçrama yanlış değildir, ama "satıcılar yoruldu" ile "alıcılar geri geldi" aynı şey değildir.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:28px">Diğer göstergeler</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Gösterge</th><th>Son değer</th><th>Günlük</th><th>Haftalık</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Hisseler</h2>
+  <div class="cols">
+    <div><h3>Mag 7 · Çarşamba</h3>
+      <table><tbody id="mag"></tbody></table></div>
+    <div><h3 class="p">Öne çıkan yükselişler</h3>
+      <table><tbody>
+        <tr><td>Jabil <span class="note">· öngörüyü yükseltti</span></td><td class="p">+%21,0</td></tr>
+        <tr><td>CoreWeave <span class="note">· yapay zekâ alımı</span></td><td class="p">+%14,4</td></tr>
+        <tr><td>Ciena <span class="note">· çip ve ağ rallisi</span></td><td class="p">+%13,7</td></tr>
+        <tr><td>SanDisk <span class="note">· bellek rallisi</span></td><td class="p">+%11,9</td></tr>
+        <tr><td>Seagate <span class="note">· depolama</span></td><td class="p">+%11,1</td></tr>
+        <tr><td>Western Digital <span class="note">· depolama</span></td><td class="p">+%11,1</td></tr>
+        <tr><td>AMD <span class="note">· çip rallisi</span></td><td class="p">+%9,3</td></tr>
+        <tr><td>Micron <span class="note">· Apple anlaşması</span></td><td class="p">+%7,9</td></tr>
+        <tr><td>Palo Alto Networks <span class="note">· güvenlik yazılımı</span></td><td class="p">+%3,6</td></tr>
+      </tbody></table></div>
+    <div><h3 class="n">Öne çıkan düşüşler</h3>
+      <table><tbody>
+        <tr><td>Las Vegas Sands <span class="note">· haber yok</span></td><td class="n">−%6,1</td></tr>
+        <tr><td>Rocket Lab <span class="note">· haber yok</span></td><td class="n">−%5,7</td></tr>
+        <tr><td>Strategy <span class="note">· Bitcoin düşüşü</span></td><td class="n">−%5,5</td></tr>
+        <tr><td>Chipotle <span class="note">· haber yok</span></td><td class="n">−%4,4</td></tr>
+        <tr><td>Pfizer <span class="note">· zayıf 2027 öngörüsü</span></td><td class="n">−%4,1</td></tr>
+        <tr><td>Coinbase <span class="note">· kripto satışı</span></td><td class="n">−%4,1</td></tr>
+        <tr><td>American Airlines <span class="note">· petrol yükselişi</span></td><td class="n">−%3,8</td></tr>
+        <tr><td>Hershey <span class="note">· temel tüketim satışı</span></td><td class="n">−%3,5</td></tr>
+        <tr><td>GE Aerospace <span class="note">· savunma bütçesi geçmedi</span></td><td class="n">−%2,7</td></tr>
+      </tbody></table>
+      <h3 style="margin-top:14px">Kripto</h3>
+      <p>Bitcoin vadelileri Çarşamba %3,5 düşüşle 43.825 $'dan kapandı: Şubat 2024'ten beri en düşük kapanış, Ekim 2025 rekorunun %65 altı. Gün içinde kısa süre 43.000 $'ın altını gördü. Perşembe sabahı yaklaşık 45.021 $'a toparlandı. Bir ayda yaklaşık %31, yılbaşından beri yaklaşık %49 değer kaybetti.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="box">
+    <h3>Gece ne oldu?</h3>
+    <p><b>Vadeliler (TSİ 08:15 civarı):</b> Nasdaq-100 %0,96, S&amp;P 500 %0,51, Dow %0,19 (93 puan) artıda. Çarşamba akşamı yalnızca hafif artıdaydılar; Asya'daki çip alımıyla yükseldiler.</p>
+    <p><b>Asya (öğle saatleri):</b> Çip hisseleri bölgeyi taşıdı. Tayvan endeksi %3,4, Nikkei %2,6 (59.525), Kospi yaklaşık %2 (5.145) yükseldi. SoftBank gün içinde %10'un üzerinde, Tokyo Electron %4,6, Advantest %5,7, TSMC yaklaşık %3,5 arttı. Çin geride kaldı: Hang Seng %0,3 ekside, Şanghay yatay. Avustralya %0,1 artıda. Japonya Merkez Bankası'nın iki günlük toplantısı bugün başlıyor.</p>
+    <p><b>Şirketler (kapanış sonrası):</b> ABD'nin en büyük konut üreticilerinden Lennar'ın dördüncü çeyrek net kârı hisse başına 0,06 $'a indi (bir yıl önce 1,93 $). Teknoloji yatırımlarındaki değer kayıpları ve arsa <abbr title="Bir varlığın defter değerinin piyasa değerine indirilmesi; tek seferlik gider olarak kâra yansır">değer düşüklüğü</abbr> hariç 0,79 $. Yeni siparişler %20 düşerek 15.954 eve geriledi. <abbr title="Satış gelirinden satılan malın maliyeti çıkınca kalan payın gelire oranı">Brüt kâr marjı</abbr> %12,2'ye indi (bir yıl önce %17,0); şirket ilk çeyrek için yaklaşık %11 marj bekliyor.</p>
+    <p><b>Emtia, Bitcoin ve kur:</b> WTI petrol yaklaşık %2 artışla 79,92 $; Körfez'de tanker saldırıları bildirildi. Altın Çarşamba'nın kaybının bir kısmını geri alarak 3.696 $'a çıktı (+%1,6). Dolar endeksi 106,49 ile 21 ayın zirvesine yakın. Bitcoin 45.021 $. Dolar/TL 51,29.</p>
+    <p style="margin:0"><b>Açılışta izlenecekler:</b> 15:00'te İngiltere, 16:15'te Avrupa Merkez Bankası kararları; 16:30'da işsizlik başvuruları ve Filadelfiya Fed imalat endeksi; Ticaret Bakanı Lutnick'in çip ihracatı konulu Senato ifadesi (17:00). Çip rallisinin ikinci gün sürüp sürmeyeceği ve RSP'nin QQQ'ya yetişip yetişmeyeceği. Akşam Micron bilançosu: opsiyonlar iki yönde yaklaşık %8'lik hareket fiyatlıyor. Seans TSİ 17:30'da açılır.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Bu haftanın takvimi <span class="note" style="font-family:Inter;font-weight:400">· saatler TSİ</span></h2>
+  <div id="cal"></div>
+  <p class="note" style="margin-top:8px">Kış saatinde New York ile Türkiye arası fark 8 saat; seans TSİ 17:30–00:00.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Fed: sırada ne var?</h2>
+    <p><b>Son karar (9 Aralık):</b> Politika faizi 25 <abbr title="1 baz puan = 0,01 puan; 25 baz puan = 0,25 puan">baz puan</abbr> artışla %4,00–4,25.</p>
+    <p><b>Sonraki toplantı, 27 Ocak 2027:</b> <abbr title="Fed'in politika faizinin gelecekteki düzeyine dair işlem gören vadeli sözleşmeler">Fed fonu vadelilerinden</abbr> hesaplanan ihtimallere göre 25 baz puanlık artırımla %4,25–4,50'ye çıkma ihtimali %88,2; bir gün önce %85,8, bir hafta önce %73,9'du. Sabit kalma ihtimali %11,8. Güçlü kontrol grubu verisi ve yükselen faizler artırım beklentisini biraz daha yukarı itti.</p>
+    <p><b>Bugün:</b> Fed toplantısı yok, ama iki büyük merkez bankası karar veriyor: İngiltere ve Avrupa Merkez Bankası'ndan 25 baz puanlık artırım bekleniyor. Cuma Japonya Merkez Bankası'nın da faizi artırması bekleniyor. Bu kararlar, Çarşamba'yı 21 ayın zirvesinde kapatan doların yönünü belirleyebilir.</p>
+  </div>
+  <div>
+    <h2>Türkiye'den bakınca</h2>
+    <p>Dolar/TL Perşembe sabahı 51,29 ile 52 haftanın en yüksek seviyesinde: günde +%0,1, haftada +%0,6, yılbaşından beri +%19,4.</p>
+    <p>Dolar endeksinin 106,5'le 21 ayın zirvesine çıkması euro karşısında doları güçlendiriyor; bu, sepet kur açısından TL'ye ek baskı anlamına gelir. Petroldeki %3'lük sıçrama (WTI bu sabah 79,9 $) enerji ithalatçısı Türkiye için cari açık ve enflasyon tarafında olumsuz. Buna karşılık küresel hisse piyasalarındaki toparlanma ve Asya'daki alım, gelişen ülke varlıklarına yönelik risk iştahını destekler. Bugünkü Avrupa Merkez Bankası kararı euro/dolar paritesi için belirleyici olacak.</p>
+  </div>
+</div></section>
+
+<section class="band lesson"><div class="wrap lg">
+  <div>
+    <h2>Günün kavramı: Beta</h2>
+    <p><b>Beta</b>, bir hissenin ya da fonun genel piyasaya göre ne kadar sert hareket ettiğini ölçer. Piyasanın betası 1 kabul edilir. Betası 2 olan bir hisse, piyasa %1 yükseldiğinde ortalamada %2 yükselir, %1 düştüğünde %2 düşer. Betası 0,5 olan bir hisse ise yarısı kadar hareket eder. Beta, tek bir günden değil, uzun bir dönemin günlük getirilerinden hesaplanır.</p>
+    <p><b>Rakamlarla:</b> Çarşamba SPY %1,1 yükseldi. Teknoloji fonu XLK yaklaşık 2,7 katı kadar (%2,99), yarı iletken endeksi yaklaşık 5,5 katı kadar (%6,0), AMD 8 katından fazla (%9,3) yükseldi. Kamu hizmetleri (%0,17) ve temel tüketim (−%0,20) ise neredeyse hiç kıpırdamadı: bunlar düşük betalı sektörlerdir.</p>
+    <p><b>Beta iki yönlü çalışır:</b> Son bir ayda SPY %5,9 düşerken Nvidia %21,1 düştü. Çarşamba'nın %3,4'lük yükselişi, bu kaybın yalnızca küçük bir kısmını geri getirdi. Yüksek betalı hisseler rallide en çok kazandırır, satışta en çok kaybettirir.</p>
+    <p class="note">Ders: "Bugün en çok yükselen hisse" çoğu zaman en iyi şirket değil, en yüksek betalı şirkettir. Bir hissenin performansını değerlendirirken önce "piyasa ne yaptı ve bu hisse genelde piyasanın kaç katı hareket eder?" diye sormak gerekir.</p>
+  </div>
+  <div>
+    <div class="bt" style="color:inherit;opacity:.8">Çarşamba günlük değişim (%) · SPY'ye göre ne kadar sert? · soluk çubuk düşüş</div>
+    <div id="cmp"></div>
+    <div class="q" style="margin-top:28px">
+      <h3>Haftanın takip sorusu</h3>
+      <p style="margin:0">Dünkü soru "sabah kazancının eridiği döngüyü ne kırar?" idi; Çarşamba ilk yanıtı şirket haberleri verdi. Ama yükseliş düşük hacimle ve dar bir grupla geldi, RSP SPY'nin gerisinde kaldı. Bu akşamki Micron bilançosu çip rallisini doğrularsa ve Cuma'ya kadar bankalar, sanayi ve küçük şirketler de katılırsa toparlanma genişler. Yalnızca çiplere dayanırsa, beta iki yönlü çalışır.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Bu sayıdaki terimler</h2>
+  <dl class="gl" id="gl"></dl>
+  <p class="note" style="margin-top:10px">Metinde altı noktalı terimlerin üzerine gelince kısa açıklama çıkar; telefonda açıklamalar bu listededir.</p>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <h2>Kaynaklar</h2>
+  <ol class="src">
+    <li><a href="https://finance.yahoo.com/quote/SPY/history/">Yahoo Finance</a> · ETF, sektör, hisse ve gösterge fiyatları, hacimler, hareketli ortalamalar</li>
+    <li><a href="https://www.tradingview.com/symbols/INDEX-S5TH/">TradingView · S5TH</a> ve <a href="https://www.tradingview.com/symbols/INDEX-S5FI/">S5FI</a> (S&amp;P 500 genişliği)</li>
+    <li><a href="https://www.tradingview.com/etf-screener/">TradingView · ETF tarayıcısı, Fund flows</a></li>
+    <li><a href="https://www.investing.com/central-banks/fed-rate-monitor">Investing.com · Fed Rate Monitor</a></li>
+    <li><a href="https://pro.thestreet.com/market-commentary/this-time-the-rally-holds-as-tech-leads-the-sp-500-to-its-best-day-in-nearly-three-weeks">TheStreet Pro · This Time the Rally Holds</a></li>
+    <li><a href="https://www.newsquawk.com/headlines/us-market-wrap-tech-rebounds-ahead-of-micron-earnings">Newsquawk · US Market Wrap: Tech rebounds ahead of Micron earnings</a></li>
+    <li><a href="https://investing.com/news/economy-news/trading-day-stocks-bounce-back-dollar-surges-5091150">Reuters / Investing.com · Trading Day: Stocks bounce back, dollar surges</a></li>
+    <li><a href="https://www.newser.com/story/401806/ai-chip-stocks-lead-markets-to-best-day-in-weeks.html">AP / Newser · AI chip stocks lead markets to best day in weeks</a></li>
+    <li><a href="https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/">Eurasia Business News · Stock market at close, December 16</a></li>
+    <li><a href="https://financefeeds.com/stock-market-today-retail-sales-land-a-day-after-the-dow-lost-its-2026-gains/">FinanceFeeds · Retail sales land a day after the Dow lost its 2026 gains</a></li>
+    <li><a href="https://time.news/wall-street-staged-a-broad-technology-led-rebound-on-wednesday/">Time News · Wall Street staged a broad technology-led rebound</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0000898293/000162828026079456/jbl-20261216ex991.htm">SEC · Jabil 8-K, 16 Aralık</a></li>
+    <li><a href="https://newsroom.lennar.com/2026-12-16-Lennar-Reports-Fourth-Quarter-and-Fiscal-2026-Results">Lennar · Fourth Quarter and Fiscal 2026 Results</a></li>
+    <li><a href="https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html">CNBC · Live updates, 16–17 Aralık</a></li>
+    <li><a href="https://edgeconsultancykw.com/asia-market-wrap-17-december-2026/">Edge · Asia Market Wrap, 17 Aralık</a>, <a href="https://stocknow.ai/en/breaking-news/mthep628criyds8qoy7v32oi/market-analysis-asia-pac-stocks-are-mostly-higher-following-the-tech-led-rebound">StockNow · Asia-Pac stocks mostly higher</a></li>
+    <li><a href="https://investing.com/news/stock-market-news/micron-accenture-nike-and-more-set-to-report-earnings-thursday-93CH-5090741">Investing.com · Micron, Accenture, Nike set to report Thursday</a></li>
+  </ol>
+  <p class="note">Bu bülten piyasada olanları anlamak için hazırlanmış bir öğrenme notudur; yatırım tavsiyesi değildir.</p>
+</div></footer>
+
+<script>{
+const idx=[["QQQ",1.98],["SPY",1.10],["IWM",0.77],["RSP",0.73]];
+const etf=[["SPY","S&P 500","696,15 $",1.10,"64,7 mn","61,2 mn",5.7],["QQQ","Nasdaq-100","638,94 $",1.98,"49,3 mn","55,6 mn",-11.2],["IWM","Russell 2000","258,54 $",0.77,"29,0 mn","26,8 mn",8.4],["RSP","S&P 500 eşit ağırlık","208,96 $",0.73,"11,2 mn","10,7 mn",4.6]];
+const sec=[["Teknoloji",2.99],["İletişim",0.73],["Finans",0.68],["Sanayi",0.58],["Gayrimenkul",0.57],["Enerji",0.40],["Sağlık",0.26],["Kamu hizmetleri",0.17],["Hammadde",-0.13],["Temel tüketim",-0.20],["Tüketici (döngüsel)",-0.29]];
+const tr=v=>(v>0?"+":v<0?"−":"")+"%"+Math.abs(v).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:2});
+const bars=(a,max)=>a.map(([n,v])=>{const w=Math.abs(v)/max*44;
+  if(v===0)return `<div class="bar"><span>${n}</span><div class="track"><span class="val z">yatay</span></div></div>`;
+  const pos=v>0,lab=pos?`left:calc(50% + ${w}% + 6px)`:`right:calc(50% + ${w}% + 6px)`;
+  return `<div class="bar"><span>${n}</span><div class="track"><div class="fill ${pos?"p":"n"}" style="width:${w}%"></div><span class="val ${pos?"p":"n"}" style="${lab}">${tr(v)}</span></div></div>`}).join("");
+document.getElementById("idx").innerHTML=bars(idx,3.2);
+document.getElementById("sec").innerHTML=bars(sec,3.2);
+const G="grp";
+const rows=[[G,"Risk iştahı ve faiz (Çarşamba kapanışı)"],
+["VIX (korku endeksi)","23,77",-6.42,14.66],["ABD 10 yıllık faiz","%4,90","+6 baz puan","−4 baz puan"],
+[G,"Dolar ve emtia (Perşembe sabahı; günlük = Çarşamba kapanışına göre)"],
+["Dolar endeksi (DXY)","106,49",-0.12,0.78],["Petrol (WTI)","79,92 $",2.02,-2.43],["Altın","3.696,30 $",1.58,-1.32],
+[G,"Kripto ve kur (Perşembe sabahı)"],
+["Bitcoin (7/24 işlem)","45.021 $",1.78,-3.96],["Dolar/TL","51,29",0.11,0.56]];
+const cell=v=>v===null?'<td class="na">—</td>':typeof v==="string"?`<td>${v}</td>`:v===0?'<td class="na">yatay</td>':`<td class="${v<0?"n":"p"}">${tr(v)}</td>`;
+document.getElementById("etf").innerHTML=etf.map(([t,n,c,d,v,a,p])=>`<tr><td><b>${t}</b><br><span class="note">${n}</span></td><td>${c}</td>${cell(d)}<td>${v}</td><td class="${p<=0?"na":"p"}">${p===0?"ortalamada":(p>0?"+":"−")+"%"+Math.abs(p).toLocaleString("tr-TR")} <span class="note">(ort. ${a})</span></td></tr>`).join("");
+document.getElementById("tbl").innerHTML=rows.map(r=>r[0]===G?`<tr class="grp"><td colspan="4">${r[1]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td>${cell(r[2])}${cell(r[3])}</tr>`).join("");
+const mag=[["Nvidia · 123,28 $",3.41],["Meta · 677,91 $",3.07],["Alphabet · 266,00 $",1.31],["Microsoft · 422,29 $",0],["Amazon · 250,29 $",-0.23],["Apple · 326,57 $",-0.34],["Tesla · 363,56 $",-0.72]];
+document.getElementById("mag").innerHTML=mag.map(([n,v])=>`<tr><td>${n}</td>${v===null?'<td class="na">veri yok</td>':cell(v)}</tr>`).join("");
+const cal=[["Çarşamba 16 Ara",[["16:30","Perakende satışlar (Kasım) · açıklandı: aylık %0,0 (beklenti %0,0); kontrol grubu %0,7 (beklenti %0,4)"],["17:15","Sanayi üretimi (Kasım) · açıklandı: −%0,1 (beklenti +%0,1)"],["17:45","S&amp;P Global PMI (Aralık öncü) · açıklandı: imalat 52,2, hizmet 51,7 (beklenti 54,0 / 54,5)"],["18:30","Ham petrol stokları · açıklandı: −2,07 mn varil"]]],
+["Perşembe 17 Ara",[["Açılış öncesi","Accenture (HBK beklentisi 3,94 $, gelir 19,33 mlr $), General Mills, Cintas, FactSet bilançoları"],["15:00","<span class='big'>İngiltere Merkez Bankası faiz kararı</span> · beklenti %4,25, mevcut %4,00"],["16:15","<span class='big'>Avrupa Merkez Bankası faiz kararı</span> · mevduat faizi beklentisi %2,75, mevcut %2,50; 16:45 basın toplantısı"],["16:30","Haftalık işsizlik başvuruları · beklenti 195 bin, önceki 193 bin"],["16:30","Filadelfiya Fed imalat endeksi (Aralık) · beklenti 12,3, önceki 6,3"],["16:30","Konut başlangıçları (Kasım) · beklenti 1,26 mn, önceki 1,309 mn"],["16:30","İthalat fiyatları (Kasım) · beklenti aylık −%0,4, önceki %1,1"],["17:00","<span class='big'>Ticaret Bakanı Lutnick Senato'da ifade veriyor</span> (çip ihracat denetimleri)"],["18:00","Bekleyen konut satışları (Kasım) · beklenti aylık +%0,2, önceki −%4,7"],["Gece","<span class='big'>Micron bilançosu</span> (kapanış sonrası) · HBK beklentisi ~38,50 $, gelir beklentisi ~62,3 mlr $; Nike bilançosu (HBK ~0,39 $, gelir ~11,1 mlr $)"]]],
+["Cuma 18 Ara",[["Sabah","<span class='big'>Japonya Merkez Bankası faiz kararı</span> · beklenti 25 baz puan artırımla %1,50"],["18:00","Michigan tüketici güveni (Aralık, nihai) · beklenti 55,7, öncü 55,7"],["Gün içi","Aylık opsiyon vade sonu"]]],
+["Pazartesi 21 Ara",[["Açılış öncesi","Nasdaq-100 değişiklikleri yürürlüğe giriyor"]]]];
+document.getElementById("cal").innerHTML=cal.map(([d,e])=>`<div class="day"><h3>${d}</h3><div>${e.map(([t,x])=>`<div class="ev"><time>${t}</time><span>${x}</span></div>`).join("")}</div></div>`).join("");
+const cmp=[["AMD",9.3],["Micron",7.9],["SOX",6.0],["Nvidia",3.4],["XLK",3.0],["SPY",1.1],["XLU",0.2],["XLP",-0.2]];
+document.getElementById("cmp").innerHTML=cmp.map(([n,v])=>`<div class="w"><span>${n}</span><div class="wt" style="width:${Math.max(Math.abs(v)/9.5*100,1.5)}%;opacity:${v<0?.4:.85}"></div><span>${v<0?"−":"+"}%${Math.abs(v).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})}</span></div>`).join("");
+const gl=[["Beta","Bir hissenin ya da fonun genel piyasaya göre ne kadar sert hareket ettiğinin ölçüsü. Piyasanın betası 1'dir; betası 2 olan hisse ortalamada piyasanın iki katı yükselir ya da düşer. Uzun bir dönemin günlük getirilerinden hesaplanır."],
+["SOX ve SMH","SOX, Philadelphia borsasının yarı iletken şirketleri endeksidir; SMH önde gelen çip şirketlerini izleyen ETF'tir. Yapay zekâ temasının en hassas göstergelerinden biridir."],
+["Savunmacı sektörler","Ekonomi yavaşlarken de talebi fazla düşmeyen sektörler: temel tüketim, sağlık, kamu hizmetleri. Betaları genellikle düşüktür."],
+["Döngüsel sektörler","Geliri ekonominin hızına göre artıp azalan sektörler: enerji, hammadde, sanayi, finans, döngüsel tüketim."],
+["Şirket öngörüsü (guidance)","Şirketin gelecek dönem için açıkladığı gelir ve kâr tahmini. Hisse fiyatı çoğu zaman geçmiş çeyreğin sonucundan çok bu tahmine tepki verir."],
+["Kontrol grubu (perakende satışlar)","Perakende satışların otomobil, benzin, yapı malzemesi ve lokanta harcamaları çıkarılmış hali. Büyüme hesabındaki tüketime en yakın kalem olduğu için yakından izlenir."],
+["Sanayi üretimi","Fabrikaların, madenlerin ve elektrik-gaz tesislerinin aylık üretim hacmindeki değişim. Fed tarafından açıklanır; imalat sektörünün sağlığını gösterir."],
+["PMI","Satın alma yöneticileri endeksi. 50'nin üstü ekonomik faaliyetin büyüdüğünü, altı daraldığını gösterir. \"Öncü\" veri, ay bitmeden yayımlanan ilk tahmindir."],
+["GDPNow","Atlanta Fed'in, gelen verilerle sürekli güncellenen çeyreklik büyüme tahmini modeli."],
+["Dolar endeksi (DXY)","Doların euro, yen, sterlin, Kanada doları, İsveç kronu ve İsviçre frangından oluşan bir sepete karşı değeri. Yükselmesi doların genel olarak güçlendiğini gösterir."],
+["Brüt kâr marjı","Satış gelirinden satılan malın maliyeti çıkınca kalan tutarın gelire oranı. Şirketin fiyatlama gücünü ve maliyet baskısını gösterir."],
+["Değer düşüklüğü (impairment)","Bir varlığın defterdeki değerinin, piyasa değerine ya da beklenen getirisine göre aşağı çekilmesi. Tek seferlik gider olarak kârı düşürür, nakit çıkışı yaratmaz."],
+["Opsiyonların fiyatladığı hareket","Bilanço öncesi opsiyon fiyatlarından hesaplanan, hissenin açıklamadan sonra iki yönde ne kadar oynayabileceğine dair piyasa beklentisi."],
+["ETF (borsa yatırım fonu)","Bir endeksi izleyen ve hisse gibi borsada alınıp satılan fon. SPY S&P 500'ü, QQQ Nasdaq-100'ü, IWM Russell 2000'i izler."],
+["Eşit ağırlık (RSP)","Endeksteki her hisseye aynı payı veren yöntem. Dev şirketlerin etkisini azaltır; endeksteki şirketlerin çoğunluğunun nasıl gittiğini, piyasa değeri ağırlıklı endeksten (SPY) daha iyi gösterir."],
+["Piyasa genişliği","Bir hareketin kaç hisseye yayıldığı. 50 ya da 200 günlük ortalamasının üstündeki hisselerin oranı ve yükselen-düşen hisse sayısı yaygın ölçüleridir."],
+["Fon akışı","Bir fona belli bir sürede giren yeni para ile çıkan paranın farkı. Fiyattan farklı olarak yatırımcıların fona gerçekten para koyup koymadığını gösterir."],
+["20 günlük ortalama hacim","Son 20 işlem gününde günde ortalama kaç adet işlem görüldüğü. Bugünkü hacmi buna göre kıyaslamak, hareketin ne kadar güçlü olduğunu gösterir."],
+["Hareketli ortalama (50/200 gün)","Son 50 veya 200 işlem gününün ortalama kapanış fiyatı. 50 günlük orta vadeli, 200 günlük uzun vadeli trendin ölçüsü sayılır."],
+["52 haftalık zirve","Bir hissenin ya da fonun son bir yılda gördüğü en yüksek fiyat."],
+["HBK (hisse başına kâr)","Şirketin net kârının hisse sayısına bölünmesi. Bilançolarda analist beklentisiyle en çok karşılaştırılan rakamdır."],
+["Hedef fiyat","Bir analistin bir hisse için genellikle 12 ay sonrasına öngördüğü fiyat."],
+["Vadeli işlemler (endeks vadelileri)","Bir endeksi gelecekteki bir tarihte belli bir fiyattan alıp satma sözleşmeleri. Borsa kapalıyken de işlem gördükleri için açılışın yönüne dair ilk işareti verirler."],
+["Ticaret ateşkesi","İki ülkenin birbirine uyguladığı gümrük vergilerini belli bir süre artırmama ya da askıya alma anlaşması."],
+["Resesyon","Ekonomik faaliyetin genele yayılan ve aylarca süren daralması."],
+["Medyan","Bir sayı dizisi küçükten büyüğe sıralandığında ortada kalan değer."],
+["Fed fonu vadelileri","Fed'in politika faizinin gelecekteki düzeyine dair işlem gören vadeli sözleşmeler. Fiyatlarından, bir sonraki toplantıda artırım ya da indirim ihtimali hesaplanır."],
+["Baz puan","Faizdeki değişimin birimi. 1 baz puan = 0,01 puan; 25 baz puan = 0,25 puan."],
+["VIX","S&P 500 opsiyonlarından hesaplanan beklenen oynaklık. 20'nin üstü piyasada endişe arttığını gösterir."],
+["Opsiyon vade sonu","Opsiyon sözleşmelerinin süresinin dolduğu gün; ABD'de aylık opsiyonlar ayın üçüncü Cuma günü biter."]];
+document.getElementById("gl").innerHTML=gl.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+}</script>
+</body>
+</html>
